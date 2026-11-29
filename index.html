@@ -1,132 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI YouTube Automation</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172033;
-    }
-
-    .container {
-      max-width: 750px;
-      margin: auto;
-    }
-
-    header {
-      background: #176b45;
-      color: white;
-      padding: 25px;
-      border-radius: 15px;
-      text-align: center;
-    }
-
-    .card {
-      background: white;
-      padding: 22px;
-      margin-top: 18px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #0001;
-    }
-
-    h2 {
-      color: #176b45;
-    }
-
-    button {
-      background: #176b45;
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    button:disabled {
-      background: #89958e;
-      cursor: not-allowed;
-    }
-
-    .status {
-      color: #176b45;
-      font-weight: bold;
-    }
-
-    .notice {
-      background: #fff7df;
-      border-left: 4px solid #e3ad32;
-      padding: 12px;
-      border-radius: 6px;
-      line-height: 1.5;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 25px;
-      color: #64748b;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI YouTube Automation Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:24px;background:#111b30;border-bottom:1px solid #263652}
+header h1{color:#39df9b;margin:0}
+header p{color:#9aabc5}
+main{max-width:1100px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:20px}
+nav button,.btn{background:#1b2a42;color:white;border:0;padding:12px 16px;border-radius:9px;cursor:pointer}
+nav button.active,.primary{background:#168354}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#131e33;padding:20px;border-radius:14px;margin-bottom:16px;border:1px solid #273954}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.metric{font-size:26px;color:#39df9b;margin-top:10px}
+label{display:block;margin:12px 0 6px;color:#bac8dc}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #344863;background:#0b1527;color:white}
+textarea{min-height:130px}
+.btn{width:100%;margin-top:12px}
+.status{padding:12px;background:#1b2a42;border-radius:8px;color:#b8c9dd}
+.output{white-space:pre-wrap;line-height:1.6;margin-top:15px}
+.small{font-size:13px;color:#9aabc5}
+</style>
 </head>
-
 <body>
-  <div class="container">
 
-    <header>
-      <h1>AI YouTube Automation</h1>
-      <p>Your automated YouTube content dashboard</p>
-    </header>
+<header>
+<h1>AI YouTube Automation Studio</h1>
+<p>Content planning and production dashboard</p>
+</header>
 
-    <div class="card">
-      <h2>Daily Shorts</h2>
-      <p>Daily target: 1 YouTube Short</p>
-      <p class="status">Status: Not connected</p>
-    </div>
+<main>
 
-    <div class="card">
-      <h2>Long Videos</h2>
-      <p>Daily target: 1 Long Video</p>
-      <p class="status">Status: Not connected</p>
-    </div>
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+<button onclick="showPage('scripts',this)">Script Studio</button>
+<button onclick="showPage('videos',this)">Video Studio</button>
+<button onclick="showPage('youtube',this)">YouTube</button>
+<button onclick="showPage('automation',this)">Automation</button>
+<button onclick="showPage('settings',this)">Settings</button>
+</nav>
 
-    <div class="card">
-      <h2>AI Content Generator</h2>
-      <p>Generate original video ideas and scripts.</p>
-      <button disabled>Generate Content</button>
-      <p>AI service connection is not configured yet.</p>
-    </div>
+<section id="dashboard" class="panel active">
 
-    <div class="card">
-      <h2>YouTube Channel</h2>
-      <p>Channel connection: Not connected</p>
-      <button disabled>Connect YouTube</button>
-      <p>YouTube API connection is not configured yet.</p>
-    </div>
+<div class="grid">
+<div class="card">
+<div class="small">Short Video</div>
+<div class="metric">50 Seconds</div>
+</div>
 
-    <div class="card">
-      <h2>Automation Status</h2>
-      <p class="notice">
-        This dashboard is the frontend only. Video generation,
-        editing, scheduling and uploading require a secure backend
-        and API connections.
-      </p>
-    </div>
+<div class="card">
+<div class="small">Long Video</div>
+<div class="metric">15–20 Minutes</div>
+</div>
 
-    <footer>
-      AI YouTube Automation Dashboard
-    </footer>
+<div class="card">
+<div class="small">Daily Target</div>
+<div class="metric">1 Short + 1 Long</div>
+</div>
+</div>
 
-  </div>
+<div class="card">
+<h2>Project Status</h2>
+<div class="status" id="status">
+Dashboard is ready. AI services are not connected.
+</div>
+</div>
+
+<div class="card">
+<h2>Content Workflow</h2>
+<p>Topic → Script → Voice → Video → Editing → Review → Upload</p>
+</div>
+
+</section>
+
+<section id="scripts" class="panel">
+
+<div class="card">
+<h2>AI Script Studio</h2>
+
+<label>Video Type</label>
+<select id="videoType">
+<option value="short">Short Video — 50 Seconds</option>
+<option value="long">Long Video — 15 to 20 Minutes</option>
+</select>
+
+<label>Video Topic</label>
+<input id="topic" placeholder="Enter your video topic">
+
+<button class="btn primary" onclick="generateScript()">Generate Script</button>
+
+<div id="scriptOutput" class="output"></div>
+</div>
+
+</section>
+
+<section id="videos" class="panel">
+
+<div class="card">
+<h2>Video Studio</h2>
+
+<label>Video Title</label>
+<input placeholder="Enter video title">
+
+<label>Script</label>
+<textarea placeholder="Your video script"></textarea>
+
+<label>Video Format</label>
+<select>
+<option>Short — Vertical 9:16 — 50 Seconds</option>
+<option>Long — Landscape 16:9 — 15 to 20 Minutes</option>
+</select>
+
+<div class="status">
+AI voice, video rendering, editing, subtitles and thumbnail generation require external AI service connections.
+</div>
+
+</div>
+
+<div class="card">
+<h2>Production Checklist</h2>
+<p>✓ Original script</p>
+<p>✓ Voiceover review</p>
+<p>✓ Subtitle review</p>
+<p>✓ Copyright-safe media</p>
+<p>✓ Human review before publishing</p>
+</div>
+
+</section>
+
+<section id="youtube" class="panel">
+
+<div class="card">
+<h2>YouTube Channel</h2>
+
+<label>Video Title</label>
+<input id="ytTitle" placeholder="YouTube title">
+
+<label>Description</label>
+<textarea id="ytDescription" placeholder="Video description"></textarea>
+
+<label>Visibility</label>
+<select id="visibility">
+<option>Private</option>
+<option>Unlisted</option>
+<option>Public</option>
+</select>
+
+<button class="btn" onclick="alert('YouTube connection requires OAuth setup.')">
+Connect YouTube
+</button>
+
+<div class="status">
+YouTube API connection is not configured yet.
+</div>
+</div>
+
+</section>
+
+<section id="automation" class="panel">
+
+<div class="card">
+<h2>Daily Automation Plan</h2>
+
+<label>Short Videos Per Day</label>
+<input type="number" value="1" min="0" max="1">
+
+<label>Long Videos Per Day</label>
+<input type="number" value="1" min="0" max="1">
+
+<label>Short Upload Time</label>
+<input type="time" value="12:00">
+
+<label>Long Upload Time</label>
+<input type="time" value="20:00">
+
+<button class="btn primary" onclick="savePlan()">Save Plan</button>
+
+<div class="status" id="automationStatus">
+Automation is not active.
+</div>
+</div>
+
+</section>
+
+<section id="settings" class="panel">
+
+<div class="card">
+<h2>Project Settings</h2>
+
+<p>Target Audience: United States</p>
+<p>Language: English</p>
+<p>Short Duration: 50 Seconds</p>
+<p>Long Duration: 15–20 Minutes</p>
+<p>Daily Goal: 1 Short + 1 Long</p>
+<p>Publishing Review: Required</p>
+
+<div class="status">
+Keep API keys private. Never place API keys in public HTML or GitHub repositories.
+</div>
+</div>
+
+</section>
+
+</main>
+
+<script>
+function showPage(id,button){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+}
+
+function generateScript(){
+const topic=document.getElementById('topic').value.trim();
+const type=document.getElementById('videoType').value;
+const output=document.getElementById('scriptOutput');
+
+if(!topic){
+output.textContent='Please enter a topic.';
+return;
+}
+
+if(type==='short'){
+output.textContent=
+'SHORT VIDEO SCRIPT TEMPLATE\\n\\n'+
+'Topic: '+topic+'\\n\\n'+
+'HOOK: Start with a surprising question or fact.\\n\\n'+
+'STORY: Explain one original idea clearly and quickly.\\n\\n'+
+'ENDING: Give viewers a memorable takeaway.\\n\\n'+
+'Target duration: 50 seconds.\\n\\nNote: This is a template, not an AI-generated finished script.';
+}else{
+output.textContent=
+'LONG VIDEO OUTLINE\\n\\n'+
+'Topic: '+topic+'\\n\\n'+
+'INTRODUCTION\\nIntroduce the topic and the central question.\\n\\n'+
+'CHAPTER 1\\nBackground and context.\\n\\n'+
+'CHAPTER 2\\nDetailed explanation and original examples.\\n\\n'+
+'CHAPTER 3\\nInsights, practical lessons and conclusion.\\n\\n'+
+'Target duration: 15–20 minutes.\\n\\nNote: This is an outline template, not an AI-generated finished script.';
+}
+}
+
+function savePlan(){
+document.getElementById('automationStatus').textContent=
+'Plan saved in this page session. Real scheduling requires a backend.';
+}
+</script>
+
 </body>
 </html>
