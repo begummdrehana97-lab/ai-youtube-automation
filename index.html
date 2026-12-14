@@ -1,1 +1,221 @@
-bdbbdj
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOYSAL US AUTO BOT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+  padding: 18px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+header {
+  padding: 22px;
+  background: #17233b;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  color: #35d49a;
+  font-size: 25px;
+}
+
+header p {
+  color: #b8c5d8;
+  margin-top: 10px;
+}
+
+.card {
+  background: #17233b;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.status {
+  color: #35d49a;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #24334d;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.stat h3 {
+  font-size: 14px;
+  color: #bdc9da;
+}
+
+.stat p {
+  font-size: 25px;
+  color: #35d49a;
+  margin-top: 10px;
+}
+
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #20bd85;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.off {
+  background: #dc4758;
+}
+
+footer {
+  text-align: center;
+  color: #8291a8;
+  padding: 20px;
+}
+
+@media(max-width: 450px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>FOYSAL US AUTO BOT</h1>
+  <p>AI YouTube Automation Dashboard</p>
+  <p class="status">● Dashboard Preview</p>
+</header>
+
+<div class="card">
+  <h2>📊 Channel Overview</h2>
+
+  <div class="grid">
+    <div class="stat">
+      <h3>Daily Shorts</h3>
+      <p>01</p>
+    </div>
+
+    <div class="stat">
+      <h3>Daily Long Videos</h3>
+      <p>01</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>🤖 YouTube Connection</h2>
+
+  <p id="youtubeStatus">Not Connected</p>
+
+  <button onclick="alert('YouTube OAuth backend is not connected yet.')">
+    Connect YouTube
+  </button>
+</div>
+
+<div class="card">
+  <h2>⚙️ Automatic Upload</h2>
+
+  <p id="uploadStatus">OFF</p>
+
+  <button id="toggleBtn" onclick="toggleUpload()">
+    Turn ON
+  </button>
+</div>
+
+<div class="card">
+  <h2>🎬 Video Generator</h2>
+
+  <button onclick="alert('Video generation backend is not connected yet.')">
+    Generate Short
+  </button>
+
+  <button onclick="alert('Video generation backend is not connected yet.')">
+    Generate Long Video
+  </button>
+</div>
+
+<div class="card">
+  <h2>🇺🇸 US Audience Settings</h2>
+
+  <p>Language: English</p>
+  <p>Target: United States</p>
+  <p>Topics: AI, Technology, Facts, Science, History</p>
+</div>
+
+<div class="card">
+  <h2>🛡️ Copyright & Policy</h2>
+
+  <p>Copyright Check: Not Connected</p>
+  <p>YouTube Policy Check: Not Connected</p>
+</div>
+
+<div class="card">
+  <h2>📱 Telegram Bot</h2>
+
+  <p>Bot Name: FOYSAL US AUTO BOT</p>
+  <p>Connection: Pending</p>
+</div>
+
+<footer>
+  FOYSAL US AUTO BOT © 2026
+</footer>
+
+</div>
+
+<script>
+
+let uploadEnabled = false;
+
+function toggleUpload() {
+
+  uploadEnabled = !uploadEnabled;
+
+  document.getElementById("uploadStatus").innerText =
+    uploadEnabled ? "ON (Preview Only)" : "OFF";
+
+  document.getElementById("toggleBtn").innerText =
+    uploadEnabled ? "Turn OFF" : "Turn ON";
+
+  document.getElementById("toggleBtn").classList.toggle("off");
+
+}
+
+</script>
+
+</body>
+</html>
